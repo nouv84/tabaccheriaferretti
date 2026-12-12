@@ -49,7 +49,7 @@ dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10p
 dt{font-weight:600}
 dd{margin:0;color:var(--mut)}
 .orari{display:grid;gap:10px;margin:18px 0 10px}
-.orari div{display:grid;grid-template-columns:minmax(9em,auto) auto auto;gap:4px 18px;align-items:baseline;background:var(--soft);border-radius:12px;padding:12px 16px;font-size:17px}
+.orari div{display:grid;grid-template-columns:9.5em 7em 7em;gap:4px 24px;align-items:baseline;background:var(--soft);border-radius:12px;padding:12px 16px;font-size:17px}
 .orari b{font-weight:700}
 .orari span{white-space:nowrap;font-variant-numeric:tabular-nums}
 .orari .chiuso span{color:var(--mut)}
@@ -59,7 +59,7 @@ dd{margin:0;color:var(--mut)}
 .cta2,.links{display:flex;flex-wrap:wrap;gap:10px}
 .btn.o{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
 .seguici{border-top:1px solid var(--line)}
-@media(max-width:480px){.orari div{grid-template-columns:minmax(0,1fr) auto}.orari b{grid-column:1/-1}}
+@media(max-width:480px){.orari div{grid-template-columns:7em 7em;justify-content:start}.orari b{grid-column:1/-1}}
 footer{background:var(--sign);color:#fff;font-size:14px}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;opacity:.9}
 footer.band{padding-block:24px}
@@ -93,7 +93,7 @@ h1 em{font-style:normal;color:var(--amb)}
 .palla{animation:salta 2.8s cubic-bezier(.3,0,.4,1) infinite;transform-box:fill-box;transform-origin:center bottom}
 .palla:nth-of-type(2){animation-delay:.4s}.palla:nth-of-type(3){animation-delay:.8s}
 @keyframes salta{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}}
-.orari div{border-left:4px solid var(--sign)}
+.orari div{border-left:4px solid var(--ok)}
 .destra{align-self:end}
 .social{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:16px 0 22px}
 .social span{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-right:4px}
