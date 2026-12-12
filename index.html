@@ -13,7 +13,7 @@
    COLOUR ardesia del logo, bianco, verde salvia, ambra per l'insegna
    TYPE Montserrat 800 + Montserrat
    LAYOUT laptop: nome e indirizzo a sinistra, vetrina a destra nella fascia; telefono: nome, vetrina, servizi */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a1c);--ink:light-dark(#122024,#e6eeef);--mut:light-dark(#4f6064,#a3b4b7);--line:light-dark(#e2e8e9,#22343a);--soft:light-dark(#f1f5f5,#172628);--sign:light-dark(#2f4b52,#1d3135);--ok:light-dark(#2f6f62,#7fd1bd);--amb:#ffd08a}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a1c);--ink:light-dark(#122024,#e6eeef);--mut:light-dark(#4f6064,#a3b4b7);--line:light-dark(#e2e8e9,#22343a);--soft:light-dark(#f1f5f5,#172628);--sign:light-dark(#2f4b52,#1d3135);--ok:light-dark(#2f6f62,#7fd1bd);--amb:#ffffff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
@@ -93,7 +93,7 @@ h1 em{font-style:normal;color:var(--amb)}
 .palla{animation:salta 2.8s cubic-bezier(.3,0,.4,1) infinite;transform-box:fill-box;transform-origin:center bottom}
 .palla:nth-of-type(2){animation-delay:.4s}.palla:nth-of-type(3){animation-delay:.8s}
 @keyframes salta{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}}
-.orari div{border-left:4px solid var(--amb)}
+.orari div{border-left:4px solid var(--sign)}
 .destra{align-self:end}
 .social{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:16px 0 22px}
 .social span{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-right:4px}
@@ -151,7 +151,7 @@ details p a{color:var(--ok);font-weight:700;white-space:nowrap}
 .mapcard svg{display:block;width:100%;height:clamp(200px,32vw,300px)}
 .maptag{position:absolute;left:16px;bottom:16px;right:16px;max-width:max-content;background:#fff;border-radius:12px;padding:10px 14px;font-size:14px;box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
 .maptag b{display:block;font-size:16px}
-.mapcard:hover .maptag{background:#ffd08a}
+.mapcard:hover .maptag{background:#fff}
 .mapcard:focus-visible{outline:3px solid var(--ok);outline-offset:3px}
 .rec[hidden]{display:none}
 .rec .grid{grid-template-columns:repeat(auto-fit,minmax(16em,1fr))}
