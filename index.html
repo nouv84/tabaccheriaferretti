@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tabaccheria Ferretti Chiara</title>
+<meta name="description" content="Tabaccheria Ferretti Chiara, Corso Italia 102, San Giovanni Valdarno (AR): tabacchi, Lotto, SuperEnalotto, Gratta e Vinci, pagamenti pagoPA, ricariche, Amazon Counter, biglietti bus. Orari e contatti.">
+<link rel="icon" href="logo.png">
+<style>
+/* VOICE everyday, una bottega di paese
+   IDEA l'insegna e la vetrina della tabaccheria su Corso Italia
+   PICTURE la facciata disegnata: insegna T, vetrina con le luci, porta
+   COLOUR ardesia del logo, bianco, verde salvia, ambra per l'insegna
+   TYPE Montserrat 800 + Montserrat
+   LAYOUT laptop: nome e indirizzo a sinistra, vetrina a destra nella fascia; telefono: nome, vetrina, servizi */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a1c);--ink:light-dark(#122024,#e6eeef);--mut:light-dark(#4f6064,#a3b4b7);--line:light-dark(#e2e8e9,#22343a);--soft:light-dark(#f1f5f5,#172628);--sign:light-dark(#2f4b52,#1d3135);--ok:light-dark(#2f6f62,#7fd1bd);--amb:#ffd08a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1100px;margin:0 auto}
+.hero{background:var(--sign);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,56px));padding-bottom:0}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:end}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.brand img{width:clamp(130px,16vw,170px);height:auto;flex:none}
+.brand span{font-weight:600;font-size:15px;opacity:.85;line-height:1.3}
+h1{margin:0 0 14px;font-size:clamp(38px,6vw,60px);line-height:1.02;letter-spacing:-.02em;font-weight:800}
+.lead{font-size:18px;margin:0 0 22px;max-width:30em;opacity:.92}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(28px,4vw,56px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.p{background:var(--amb);color:#2a2210}
+.btn.s{background:rgba(255,255,255,.12);color:#fff}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.fig{position:relative;aspect-ratio:16/11;align-self:end}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+h2{font-size:clamp(28px,3.6vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:800}
+.sub{color:var(--mut);margin:0 0 28px;max-width:38em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px}
+.card{background:var(--soft);border-radius:16px;padding:20px 20px 22px;display:flex;flex-direction:column;gap:6px}
+.card svg{width:34px;height:34px;stroke:var(--ok);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+.card h3{margin:0;font-size:18px;font-weight:700}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.dove{border-top:1px solid var(--line)}
+.dove .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.addr{font-size:22px;font-weight:700;line-height:1.35;margin:0 0 18px}
+.dove .btn.p{background:var(--sign);color:#fff}
+dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 20px;font-size:16px}
+dt{font-weight:600}
+dd{margin:0;color:var(--mut)}
+.orari{display:grid;gap:10px;margin:18px 0 10px}
+.orari div{display:grid;grid-template-columns:minmax(9em,auto) auto auto;gap:4px 18px;align-items:baseline;background:var(--soft);border-radius:12px;padding:12px 16px;font-size:17px}
+.orari b{font-weight:700}
+.orari span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.orari .chiuso span{color:var(--mut)}
+.oggi{margin:0 0 20px;font-weight:600;color:var(--ok);min-height:1.5em}
+.cont a{color:inherit;overflow-wrap:anywhere}
+.foto{display:block;width:100%;max-width:420px;height:auto;aspect-ratio:294/256;object-fit:cover;border-radius:16px;margin-bottom:18px}
+.cta2,.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn.o{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.seguici{border-top:1px solid var(--line)}
+@media(max-width:480px){.orari div{grid-template-columns:minmax(0,1fr) auto}.orari b{grid-column:1/-1}}
+footer{background:var(--sign);color:#fff;font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;opacity:.9}
+footer.band{padding-block:24px}
+.lnk{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.lnk:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.priv p{margin:0 0 12px;font-size:15px}
+@media(max-width:760px){.hero .in,.dove .in{grid-template-columns:minmax(0,1fr)}.fig{margin-inline:-4px}.cta{margin-bottom:8px}}
+/* più vivace */
+.hero{background:radial-gradient(120% 90% at 85% 10%,#3f6a70 0%,transparent 60%),radial-gradient(80% 70% at 0% 100%,#24423f 0%,transparent 70%),var(--sign)}
+.stato{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:99px;padding:6px 14px 6px 10px;font-weight:600;font-size:14px;margin-bottom:16px}
+.stato i{width:10px;height:10px;border-radius:50%;background:#7fe0a8;box-shadow:0 0 0 0 rgba(127,224,168,.7);animation:pulse 2s infinite}
+.stato.no i{background:#ff9b8a;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(127,224,168,0)}100%{box-shadow:0 0 0 0 rgba(127,224,168,0)}}
+h1 em{font-style:normal;color:var(--amb)}
+.btn{transition:transform .15s ease,filter .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.nastro{background:var(--amb);color:#2a2210;overflow:hidden;white-space:nowrap;font-weight:800;font-size:15px;letter-spacing:.04em;text-transform:uppercase;padding:12px 0}
+.nastro div{display:inline-flex;gap:28px;padding-right:28px;animation:scorri 32s linear infinite}
+.nastro span::after{content:"✦";margin-left:28px;color:#c0392b}
+@keyframes scorri{to{transform:translateX(-50%)}}
+#servizi{background:light-dark(#fbf7ef,#121f21)}
+.card{--c:#2f6f62;background:light-dark(color-mix(in srgb,var(--c) 9%,#fff),color-mix(in srgb,var(--c) 16%,#0f1a1c));border-top:4px solid var(--c);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 12px 28px -14px color-mix(in srgb,var(--c) 70%,transparent)}
+.card .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--c);margin-bottom:8px}
+.card .ic svg{width:30px;height:30px;stroke:#fff;margin:0}
+.luci circle{animation:brilla 2.4s ease-in-out infinite}
+.luci circle:nth-child(3n){animation-delay:.8s}.luci circle:nth-child(3n+1){animation-delay:1.6s}
+@keyframes brilla{50%{opacity:.35}}
+.vetro{animation:calda 5s ease-in-out infinite}
+@keyframes calda{50%{opacity:.82}}
+.palla{animation:salta 2.8s cubic-bezier(.3,0,.4,1) infinite;transform-box:fill-box;transform-origin:center bottom}
+.palla:nth-of-type(2){animation-delay:.4s}.palla:nth-of-type(3){animation-delay:.8s}
+@keyframes salta{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}}
+.orari div{border-left:4px solid var(--amb)}
+.destra{align-self:end}
+.social{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:16px 0 22px}
+.social span{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;margin-right:4px}
+.social .btn{min-height:40px;padding:0 14px;font-size:14px}
+.btn.ig{background:linear-gradient(135deg,#f9a03f,#d6246e 55%,#7b3fe4);color:#fff}
+.btn.fb{background:#1877f2;color:#fff}
+.btn.mail{border:0;font:inherit;font-weight:600;font-size:14px;min-height:38px;padding:0 14px;cursor:pointer}
+a.card{text-decoration:none;color:inherit}
+a.card:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+button.card{font:inherit;color:inherit;text-align:left;border:0;border-top:4px solid var(--c);cursor:pointer;width:100%}
+button.card:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.card .vai{margin-top:auto;padding-top:8px;font-weight:700;font-size:14px;color:var(--c)}
+dialog.estr{border:0;border-radius:20px;padding:0;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog.estr::backdrop{background:rgba(10,20,22,.55)}
+.estr .top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;background:var(--sign);color:#fff;z-index:1}
+.estr .top h2{margin:0;font-size:22px}
+.estr .x{border:0;background:rgba(255,255,255,.15);color:#fff;width:40px;height:40px;border-radius:50%;font-size:22px;cursor:pointer;flex:none}
+.estr .x:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.estr .body{padding:18px}
+.estr h3{margin:4px 0 2px;font-size:19px}
+.estr .quando{color:var(--mut);margin:0 0 12px;font-size:14px}
+.ruote{width:100%;border-collapse:separate;border-spacing:0 6px;font-variant-numeric:tabular-nums}
+.ruote th{text-align:left;font-size:14px;font-weight:700;padding-right:10px;white-space:nowrap}
+.ruote td{padding:0 2px}
+.bn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:light-dark(#e8f3ef,#173431);color:light-dark(#1f5a4c,#9fe3cf);font-weight:800;font-size:15px}
+.sena{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:10px}
+.sena .bn{width:44px;height:44px;font-size:18px;background:#2f6f62;color:#fff}
+.sena .bn.j{background:#e0a030;color:#2a2210}
+.sena .bn.s{background:#c0392b;color:#fff}
+.sena small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--mut);text-align:center;margin-bottom:2px}
+.jack{display:inline-block;background:var(--amb);color:#2a2210;border-radius:12px;padding:8px 14px;font-weight:700;margin:4px 0 6px}
+.estr hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.legale{font-size:12px;color:var(--mut);margin:16px 0 0}
+@media(max-width:480px){.bn{width:28px;height:28px;font-size:13px}.ruote th{font-size:13px}}
+.avviso{background:#c0392b;color:#fff;font-weight:600;font-size:15px;text-align:center;padding:10px 16px}
+.avviso[hidden]{display:none}
+.avviso b{font-weight:800}
+.paga{margin-top:26px}
+.paga h3,.mappa h3{font-size:18px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--soft);border-radius:99px;padding:8px 14px 8px 10px;font-weight:600;font-size:14px}
+.chip svg{width:20px;height:20px;fill:none;stroke:var(--ok);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.faq{background:light-dark(#f1f6f5,#132224)}
+.faq .in{max-width:820px}
+details{background:var(--bg);border-radius:14px;margin-bottom:10px;box-shadow:inset 0 0 0 1px var(--line)}
+summary{cursor:pointer;list-style:none;padding:16px 52px 16px 18px;font-weight:700;font-size:17px;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:18px;top:50%;translate:0 -50%;width:28px;height:28px;border-radius:50%;background:var(--amb);color:#2a2210;display:grid;place-items:center;font-size:20px;font-weight:800;transition:rotate .2s}
+details[open] summary::after{rotate:45deg}
+summary:focus-visible{outline:3px solid var(--ok);outline-offset:2px;border-radius:14px}
+details p{margin:0;padding:0 18px 16px;color:var(--mut)}
+details p a{color:var(--ok);font-weight:700;white-space:nowrap}
+.dove .in.mappa{display:block;margin-top:clamp(24px,4vw,40px)}
+.mapcard{position:relative;display:block;border-radius:16px;overflow:hidden;color:#122024;text-decoration:none;box-shadow:inset 0 0 0 1px var(--line)}
+.mapcard svg{display:block;width:100%;height:clamp(200px,32vw,300px)}
+.maptag{position:absolute;left:16px;bottom:16px;right:16px;max-width:max-content;background:#fff;border-radius:12px;padding:10px 14px;font-size:14px;box-shadow:0 6px 18px -8px rgba(0,0,0,.35)}
+.maptag b{display:block;font-size:16px}
+.mapcard:hover .maptag{background:#ffd08a}
+.mapcard:focus-visible{outline:3px solid var(--ok);outline-offset:3px}
+.rec[hidden]{display:none}
+.rec .grid{grid-template-columns:repeat(auto-fit,minmax(16em,1fr))}
+.rv{background:var(--soft);border-radius:16px;padding:20px;margin:0}
+.rv .st{color:#e0a030;letter-spacing:2px;font-size:18px}
+.rv blockquote{margin:8px 0 10px;font-size:16px}
+.rv figcaption{color:var(--mut);font-size:14px;font-weight:600}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="avviso" id="avviso" hidden role="status"></div>
+
+<section class="band hero">
+  <div class="in">
+    <div>
+      <div class="brand"><img src="logo.png" alt="Logo Tabaccheria Ferretti Chiara" width="640" height="459"><span>Rivendita n. 3<br>Ricevitoria Lotto 809</span></div>
+      <div class="stato" id="stato"><i></i><span>Orari</span></div>
+      <h1>Tabaccheria <em>Ferretti Chiara</em></h1>
+      <p class="lead">La tabaccheria di Corso Italia 102 a San Giovanni Valdarno: tabacchi, Lotto, Gratta e Vinci, pagamenti e ricariche, tutto in un posto solo.</p>
+      <div class="cta">
+        <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=Corso+Italia+102+San+Giovanni+Valdarno" target="_blank" rel="noopener">Come arrivare</a>
+        <a class="btn s" href="https://wa.me/393392548406" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+        <a class="btn s" href="#orari">Orari</a>
+      </div>
+    </div>
+    <div class="destra">
+    <div class="fig" aria-hidden="true">
+      <svg viewBox="0 0 560 385" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="vetro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7b8"/><stop offset="1" stop-color="#f6c574"/></linearGradient>
+          <linearGradient id="muro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9dfcf"/><stop offset="1" stop-color="#d9ccb7"/></linearGradient>
+        </defs>
+        <rect x="20" y="40" width="520" height="345" fill="url(#muro)"/>
+        <rect x="20" y="40" width="520" height="14" fill="#c9b99f"/>
+        <rect x="40" y="70" width="480" height="58" rx="6" fill="#22383d"/>
+        <text x="280" y="108" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-weight="800" font-size="21" letter-spacing=".5">TABACCHERIA FERRETTI CHIARA</text>
+        <rect x="40" y="150" width="190" height="200" rx="4" fill="#22383d"/>
+        <rect class="vetro" x="50" y="160" width="170" height="180" rx="2" fill="url(#vetro)"/>
+        <g fill="#2f4b52" opacity=".85">
+          <rect x="62" y="250" width="146" height="5"/><rect x="62" y="300" width="146" height="5"/>
+          <rect x="66" y="222" width="18" height="28" rx="2"/><rect x="88" y="228" width="14" height="22" rx="2"/><rect x="106" y="218" width="20" height="32" rx="2"/><rect x="130" y="226" width="16" height="24" rx="2"/><rect x="150" y="220" width="22" height="30" rx="2"/><rect x="176" y="230" width="28" height="20" rx="2"/>
+          <rect x="162" y="278" width="40" height="22" rx="3"/>
+        </g>
+        <g><circle class="palla" cx="78" cy="289" r="11" fill="#c0392b"/><circle class="palla" cx="104" cy="289" r="11" fill="#2f6f62"/><circle class="palla" cx="130" cy="289" r="11" fill="#e0a030"/></g>
+        <g fill="#fff" font-family="Montserrat,sans-serif" font-weight="800" font-size="11" text-anchor="middle" pointer-events="none"><text class="palla" x="78" y="293">8</text><text class="palla" x="104" y="293">9</text><text class="palla" x="130" y="293">3</text></g>
+        <rect x="62" y="172" width="146" height="34" rx="4" fill="#2f6f62"/>
+        <text x="135" y="195" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-weight="800" font-size="15">LOTTO · 10eLOTTO</text>
+        <rect x="250" y="150" width="110" height="235" rx="4" fill="#22383d"/>
+        <rect x="260" y="160" width="90" height="225" rx="2" fill="#38585f"/>
+        <rect x="266" y="168" width="78" height="120" rx="2" fill="url(#vetro)" opacity=".9"/>
+        <circle cx="336" cy="300" r="4" fill="#ffd08a"/>
+        <rect x="378" y="150" width="142" height="200" rx="4" fill="#22383d"/>
+        <rect class="vetro" x="388" y="160" width="122" height="180" rx="2" fill="url(#vetro)" style="animation-delay:2s"/>
+        <g transform="translate(400,180)">
+          <rect width="98" height="64" rx="4" fill="#fff"/>
+          <rect x="6" y="6" width="86" height="16" rx="2" fill="#c8102e"/>
+          <text x="49" y="18" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-weight="800" font-size="10">GRATTA E VINCI</text>
+          <g fill="#c9c9c9"><circle cx="22" cy="40" r="9"/><circle cx="49" cy="40" r="9"/><circle cx="76" cy="40" r="9"/></g>
+        </g>
+        <g transform="translate(400,262)">
+          <rect width="98" height="58" rx="4" fill="#2f4b52"/>
+          <text x="49" y="25" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-weight="700" font-size="11">PAGAMENTI</text>
+          <text x="49" y="42" text-anchor="middle" fill="#ffd08a" font-family="Montserrat,sans-serif" font-weight="700" font-size="11">E RICARICHE</text>
+        </g>
+        <path d="M40 140 Q 110 156 180 140 T 320 140 T 460 140 T 520 140" fill="none" stroke="#1d2f33" stroke-width="1.5"/>
+        <g class="luci"><circle cx="60" cy="144" r="4" fill="#ffd08a"/><circle cx="95" cy="149" r="4" fill="#ff8a7a"/><circle cx="130" cy="148" r="4" fill="#7fe0a8"/><circle cx="165" cy="143" r="4" fill="#ffd08a"/><circle cx="200" cy="139" r="4" fill="#8ab8ff"/><circle cx="235" cy="144" r="4" fill="#ff8a7a"/><circle cx="270" cy="148" r="4" fill="#ffd08a"/><circle cx="305" cy="143" r="4" fill="#7fe0a8"/><circle cx="340" cy="139" r="4" fill="#8ab8ff"/><circle cx="375" cy="144" r="4" fill="#ffd08a"/><circle cx="410" cy="148" r="4" fill="#ff8a7a"/><circle cx="445" cy="143" r="4" fill="#7fe0a8"/><circle cx="480" cy="139" r="4" fill="#ffd08a"/><circle cx="510" cy="141" r="4" fill="#8ab8ff"/></g>
+        <rect x="20" y="350" width="520" height="35" fill="#bfae92"/>
+        <rect x="0" y="378" width="560" height="7" fill="#9c8b70"/>
+      </svg>
+    </div>
+    <div class="social">
+      <span>Seguici</span>
+      <a class="btn ig" href="https://www.instagram.com/tabaccheria_ferretti/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn fb" href="https://www.facebook.com/tabaccheriaferrettichiara" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn s" href="https://www.viedisangiovanni.it" target="_blank" rel="noopener">Vie di San Giovanni</a>
+    </div>
+    </div>
+  </div>
+</section>
+
+<div class="nastro" aria-hidden="true"><div id="nastro"></div></div>
+
+<section class="band" id="servizi">
+  <div class="in">
+    <h2>Cosa trovi da noi</h2>
+    <p class="sub">Passa in negozio per tutto questo. Se non sei sicuro di qualcosa, chiedi al banco.</p>
+    <div class="grid" id="srv"></div>
+  </div>
+</section>
+
+
+<section class="band rec" id="recensioni" hidden>
+  <div class="in">
+    <h2>Dicono di noi</h2>
+    <p class="sub">Alcune recensioni dei nostri clienti su Google.</p>
+    <div class="grid" id="rev"></div>
+  </div>
+</section>
+
+<section class="band dove" id="orari">
+  <div class="in">
+    <div>
+      <h2>Orari e contatti</h2>
+      <div class="orari">
+        <div><b>Lunedì – venerdì</b><span>7:30–13:00</span><span>15:30–19:30</span></div>
+        <div><b>Sabato</b><span>8:00–13:00</span><span>16:00–19:30</span></div>
+        <div><b>Domenica</b><span>9:00–12:30</span></div>
+      </div>
+      <p class="oggi" id="oggi"></p>
+      <dl class="cont">
+        <dt>Telefono</dt><dd><a href="tel:+393392548406">339 254 8406</a></dd>
+        <dt>WhatsApp</dt><dd><a href="https://wa.me/393392548406" target="_blank" rel="noopener">339 254 8406</a></dd>
+        <dt>E-mail</dt><dd><button type="button" class="btn o mail" id="mail">Scrivici una e-mail</button></dd>
+      </dl>
+      <div class="paga">
+        <h3>Come puoi pagare</h3>
+        <div class="chips">
+          <span class="chip"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Contanti</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Bancomat</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M6 14h3M11 14h2"/></svg>Carte di credito</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><path d="M8 7a7 7 0 0 1 0 10M12 4a11 11 0 0 1 0 16M4 10a3 3 0 0 1 0 4"/></svg>Contactless</span>
+          <span class="chip"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Telefono e orologio</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <img class="foto" src="negozio.jpg" alt="Il bancone della tabaccheria" width="294" height="256">
+      <p class="addr">Corso Italia, 102<br>52027 San Giovanni Valdarno (AR)</p>
+      <div class="cta2">
+        <a class="btn p" href="https://www.google.com/maps/search/?api=1&query=Tabaccheria+Ferretti+Chiara+Corso+Italia+102+San+Giovanni+Valdarno" target="_blank" rel="noopener">Apri su Google Maps</a>
+        <a class="btn o" href="https://www.google.com/maps/place//data=!4m3!3m2!1s0x132bb9d61b15f7db:0x6767d609be8bc804!12e1?source=g.page.m._&amp;laa=merchant-review-solicitation" target="_blank" rel="noopener">Lascia una recensione</a>
+      </div>
+    </div>
+  </div>
+  <div class="in mappa">
+    <h3>Dove siamo</h3>
+    <a class="mapcard" href="https://www.google.com/maps/search/?api=1&amp;query=Tabaccheria+Ferretti+Chiara+Corso+Italia+102+San+Giovanni+Valdarno" target="_blank" rel="noopener" aria-label="Apri la posizione su Google Maps: Corso Italia 102, San Giovanni Valdarno">
+      <svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="800" height="300" fill="#e8efe9"/>
+        <g fill="#d6e2d8"><rect x="30" y="20" width="150" height="90" rx="8"/><rect x="210" y="20" width="170" height="90" rx="8"/><rect x="430" y="20" width="140" height="90" rx="8"/><rect x="610" y="20" width="170" height="90" rx="8"/><rect x="30" y="190" width="150" height="90" rx="8"/><rect x="210" y="190" width="170" height="90" rx="8"/><rect x="610" y="190" width="170" height="90" rx="8"/></g>
+        <rect x="430" y="190" width="140" height="90" rx="8" fill="#b9d8b4"/>
+        <g fill="#fff"><rect x="0" y="128" width="800" height="44"/><rect x="190" y="0" width="16" height="300"/><rect x="395" y="0" width="22" height="300"/><rect x="588" y="0" width="16" height="300"/></g>
+        <text x="110" y="156" font-family="Montserrat,sans-serif" font-weight="700" font-size="15" fill="#6d7f80">CORSO ITALIA 102</text>
+        <circle cx="500" cy="150" r="26" fill="#ffd08a" opacity=".45"/>
+        <path d="M500 104c-16 0-28 12-28 27 0 20 28 45 28 45s28-25 28-45c0-15-12-27-28-27z" fill="#c0392b"/>
+        <circle cx="500" cy="131" r="10" fill="#fff"/>
+      </svg>
+      <span class="maptag"><b>Tabaccheria Ferretti Chiara</b>Corso Italia 102 · tocca per aprire la mappa</span>
+    </a>
+  </div>
+</section>
+
+<section class="band faq" id="domande">
+  <div class="in">
+    <h2>Domande frequenti</h2>
+    <p class="sub">Le cose che ci chiedete più spesso al banco.</p>
+    <details><summary>Posso pagare con la carta?</summary><p>Sì: accettiamo bancomat, carte di credito e pagamenti contactless, anche con il telefono o l'orologio.</p></details>
+    <details><summary>Quali pagamenti posso fare da voi?</summary><p>Avvisi pagoPA (tasse, multe, TARI, mense e altri enti), bollettini postali e bollette. Porta l'avviso o il bollettino con il codice a barre o il QR code. Per altri pagamenti chiedi al banco. <a href="https://www.pagopa.gov.it/" target="_blank" rel="noopener">Cos'è pagoPA →</a></p></details>
+    <details><summary>Fate le ricariche per il mio operatore?</summary><p>Sì: TIM, Vodafone, WindTre, Iliad, Kena, Very Mobile, PosteMobile, CoopVoce, Fastweb, ho., Lycamobile e Digi Mobil. Abbiamo anche le carte regalo Amazon.</p></details>
+    <details><summary>Come funziona il ritiro con Amazon Counter?</summary><p>Quando ordini su Amazon scegli come punto di ritiro Amazon Counter della nostra tabaccheria in Corso Italia 102. Quando il pacco è arrivato Amazon ti manda un codice: vieni al banco negli orari di apertura, mostra il codice e ti consegniamo il pacco. <a href="https://www.amazon.it/ulp/view" target="_blank" rel="noopener">Scopri di più su Amazon Counter →</a></p></details>
+    <details><summary>Vendete i biglietti dell'autobus?</summary><p>Sì, i biglietti urbani di Autolinee Toscane. <a href="https://www.at-bus.it/it" target="_blank" rel="noopener">Orari e linee su at-bus.it →</a></p></details>
+    <details><summary>Anche i minorenni possono comprare tabacchi o giocare?</summary><p>No. Per legge la vendita di sigarette, tabacchi, sigarette elettroniche e liquidi è vietata ai minori di 18 anni, e lo stesso vale per tutti i giochi: Lotto, 10eLotto, SuperEnalotto e Gratta e Vinci. Per questo al banco possiamo chiederti un documento d'identità: non prenderla male, è la legge! Il gioco può causare dipendenza patologica: gioca con moderazione.</p></details>
+  </div>
+</section>
+
+<dialog class="estr" id="estrazioni" aria-labelledby="estr-t">
+  <div class="top"><h2 id="estr-t">Ultime estrazioni</h2><button class="x" type="button" id="estr-x" aria-label="Chiudi">×</button></div>
+  <div class="body" id="estr-b"><p>Caricamento…</p></div>
+</dialog>
+
+<footer class="band">
+  <div class="in">
+    <span>Tabaccheria Ferretti Chiara · Ricevitoria n. 3 · Corso Italia 102, San Giovanni Valdarno (AR)</span>
+    <span>P. IVA 02405780517 · <button type="button" class="lnk" id="apri-privacy" aria-haspopup="dialog">Privacy</button></span>
+  </div>
+</footer>
+
+<dialog class="estr" id="privacy" aria-labelledby="priv-t">
+  <div class="top"><h2 id="priv-t">Informativa privacy</h2><button class="x" type="button" id="priv-x" aria-label="Chiudi">×</button></div>
+  <div class="body priv">
+    <p><b>Titolare del trattamento:</b> Ferretti Chiara, titolare della Tabaccheria Ferretti Chiara (Rivendita n. 3), Corso Italia 102, 52027 San Giovanni Valdarno (AR), P. IVA 02405780517. Contatti: telefono 339 254 8406 oppure il pulsante «Scrivici una e-mail» in questa pagina.</p>
+    <p><b>Dati raccolti da questo sito:</b> nessuno. Il sito non ha moduli, registrazioni o newsletter e non usa cookie di profilazione, statistiche o pubblicità.</p>
+    <p><b>Ospitalità del sito:</b> il sito è pubblicato tramite GitHub Pages (GitHub, Inc., gruppo Microsoft), che per farlo funzionare e per sicurezza tratta i dati tecnici della visita (ad esempio indirizzo IP e tipo di browser) secondo la propria informativa privacy.</p>
+    <p><b>Se ci contatti</b> per telefono, WhatsApp o e-mail, usiamo i tuoi dati solo per risponderti, e non li cediamo a nessuno. WhatsApp e il tuo servizio di posta li trattano secondo le loro informative.</p>
+    <p><b>Link esterni:</b> i pulsanti verso Google Maps, WhatsApp, Instagram, Facebook, Amazon, Mooney, pagoPA e Autolinee Toscane aprono siti di altri titolari, con le loro regole sulla privacy.</p>
+    <p><b>I tuoi diritti:</b> puoi chiedere di accedere ai tuoi dati, correggerli o cancellarli e opporti al loro uso (articoli 15–22 del Regolamento UE 2016/679), scrivendoci o chiamandoci. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (www.garanteprivacy.it).</p>
+    <p class="legale">Ultimo aggiornamento: dicembre 2026.</p>
+  </div>
+</dialog>
+
+<script>
+{
+const I={
+  tab:'<rect x="3" y="12" width="15" height="5" rx="1"/><path d="M18 12h3v5h-3M19 9c0-2 2-2 2-4"/>',
+  lotto:'<circle cx="8" cy="8" r="4"/><circle cx="16" cy="9" r="3.5"/><circle cx="11" cy="16" r="4.5"/>',
+  gratta:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 13l2-2 2 2 2-2 2 2 2-2"/>',
+  paga:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  tel:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  bollo:'<path d="M5 3h14v18H5z"/><path d="M5 6h-1M5 10h-1M5 14h-1M5 18h-1M19 6h1M19 10h1M19 14h1M19 18h1"/><circle cx="12" cy="11" r="3"/>',
+  pacco:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+  dolci:'<circle cx="12" cy="12" r="5"/><path d="M7 12l-4-3v6zM17 12l4-3v6z"/>'
+};
+const S=[
+  ['tab','Tabacchi','Sigarette, trinciati, sigari, cartine e filtri. Prodotti a tabacco riscaldato e ricariche.','#2f4b52'],
+  ['dolci','Liquidi e sigarette elettroniche','Liquidi per sigaretta elettronica e accessori.','#7b4fd6'],
+  ['lotto','Lotto e SuperEnalotto','Ricevitoria Lotto 809: Lotto, 10eLotto e i giochi Sisal.','#2f8a5f'],
+  ['gratta','Gratta e Vinci','Da noi trovi i biglietti delle Lotterie istantanee.','#d23a3a'],
+  ['paga','Pagamenti','Bollettini, pagoPA, bollette e tasse senza andare in posta.','#2a6fd1'],
+  ['tel','Ricariche','Ricariche telefoniche e carte prepagate.','#e08a1e'],
+  ['pacco','Amazon Counter','Ritira i tuoi ordini Amazon direttamente al banco del negozio.','#c27a12'],
+  ['bus','Biglietti autobus','Biglietti urbani di Autolinee Toscane.','#1f8a9a']
+];
+I.bus='<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/>';
+/* Avvisi per le feste: [dal, al (compresi), testo]. Si vedono solo in quei giorni. */
+const F=[
+  ['2026-12-14','2026-12-27','<b>Orari di Natale</b> · giovedì 24 dicembre orario normale · venerdì 25 e sabato 26 <b>chiusi</b> · domenica 27, giorno di mercato, aperti 9:00–12:30 e 16:00–19:30']
+];
+/* Giorni con orario diverso dal solito: [] = chiuso */
+const E={'2026-12-25':[],'2026-12-26':[],'2026-12-27':[[540,750],[960,1170]]};
+/* Recensioni Google: [testo, nome come appare su Google, stelle] */
+const R=[];
+const d0=new Date(),k=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0')+'-'+String(d0.getDate()).padStart(2,'0');
+const av=F.find(([a,b])=>k>=a&&k<=b);
+if(av){const e=document.getElementById('avviso');e.innerHTML=av[2];e.hidden=false;}
+if(R.length){const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));document.getElementById('rev').innerHTML=R.map(([t,a,s])=>`<figure class="rv"><div class="st" aria-label="${s} stelle su 5">${'★'.repeat(s)}${'☆'.repeat(5-s)}</div><blockquote>“${esc(t)}”</blockquote><figcaption>${esc(a)} · Google</figcaption></figure>`).join('');document.getElementById('recensioni').hidden=false;}
+const T=['Tabacchi','Lotto','10eLotto','SuperEnalotto','Gratta e Vinci','Pagamenti pagoPA','Ricariche','Amazon Counter','Biglietti bus','Liquidi'];
+const r=T.map(t=>`<span>${t}</span>`).join('');
+document.getElementById('nastro').innerHTML=r+r;
+const O={0:[[540,750]],1:[[450,780],[930,1170]],2:[[450,780],[930,1170]],3:[[450,780],[930,1170]],4:[[450,780],[930,1170]],5:[[450,780],[930,1170]],6:[[480,780],[960,1170]]};
+const n=new Date(),m=n.getHours()*60+n.getMinutes(),kk=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'),f=(kk in E)?E[kk]:(O[n.getDay()]||[]);
+const ap=f.some(([a,b])=>m>=a&&m<b);
+document.getElementById('oggi').textContent=ap?'Adesso siamo aperti':'Adesso siamo chiusi';
+document.getElementById('mail').addEventListener('click',()=>{const u=['ferretti','tabaccheria'].join('.'),h=['gmail','com'].join('.');location.href='mai'+'lto:'+u+'@'+h+'?subject='+encodeURIComponent('Richiesta dal sito');});
+const st=document.getElementById('stato');st.classList.toggle('no',!ap);st.querySelector('span').textContent=ap?'Aperto adesso':'Chiuso adesso';
+document.getElementById('srv').innerHTML=S.map(([i,t,d,c])=>i==='lotto'
+  ?`<button type="button" class="card" id="apri-lotto" style="--c:${c}" aria-haspopup="dialog"><div class="ic"><svg viewBox="0 0 24 24">${I[i]}</svg></div><h3>${t}</h3><p>${d}</p><span class="vai">Vedi le ultime estrazioni →</span></button>`
+  :i==='paga'
+  ?`<a class="card" href="https://www.pagopa.gov.it/" target="_blank" rel="noopener" style="--c:${c}"><div class="ic"><svg viewBox="0 0 24 24">${I[i]}</svg></div><h3>${t}</h3><p>${d}</p><span class="vai">Cos'è pagoPA →</span></a>`
+  :i==='tel'
+  ?`<a class="card" href="https://www.mooney.it/ricariche/ricarica-cellulare" target="_blank" rel="noopener" style="--c:${c}"><div class="ic"><svg viewBox="0 0 24 24">${I[i]}</svg></div><h3>${t}</h3><p>${d}</p><span class="vai">Operatori e tagli disponibili →</span></a>`
+  :i==='bus'
+  ?`<a class="card" href="https://www.at-bus.it/it" target="_blank" rel="noopener" style="--c:${c}"><div class="ic"><svg viewBox="0 0 24 24">${I[i]}</svg></div><h3>${t}</h3><p>${d}</p><span class="vai">Orari e linee Autolinee Toscane →</span></a>`
+  :i==='pacco'
+  ?`<a class="card" href="https://www.amazon.it/ulp/view" target="_blank" rel="noopener" style="--c:${c}"><div class="ic"><svg viewBox="0 0 24 24">${I[i]}</svg></div><h3>${t}</h3><p>${d}</p><span class="vai">Scopri Amazon Counter →</span></a>`
+  :`<div class="card" style="--c:${c}"><div class="ic"><svg viewBox="0 0 24 24">${I[i]}</svg></div><h3>${t}</h3><p>${d}</p></div>`).join('');
+const dlg=document.getElementById('estrazioni'),eb=document.getElementById('estr-b');
+let caricato=false;
+const bn=(n,c='')=>`<span class="bn ${c}">${n}</span>`;
+async function apriEstrazioni(){
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+  if(caricato)return;
+  try{
+    const r=await fetch('estrazioni.json',{cache:'no-cache'});if(!r.ok)throw 0;
+    const e=await r.json();caricato=true;
+    const s=e.sena;
+    eb.innerHTML=`<h3>Lotto</h3><p class="quando">Estrazione del ${e.lotto.data}</p>
+<table class="ruote"><tbody>${e.lotto.ruote.map(([n,...x])=>`<tr><th scope="row">${n}</th>${x.map(v=>`<td>${bn(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+<hr><h3>SuperEnalotto</h3><p class="quando">Concorso n. ${s.concorso} del ${s.data}</p>
+<div class="sena">${s.numeri.map(v=>bn(v)).join('')}<span><small>Jolly</small>${bn(s.jolly,'j')}</span>${s.superstar!=null?`<span><small>SuperStar</small>${bn(s.superstar,'s')}</span>`:''}</div>
+<p class="legale">Aggiornato il ${e.aggiornato}. Fanno fede i risultati ufficiali ADM: controlla sempre la tua giocata al banco.<br>Il gioco può causare dipendenza patologica ed è vietato ai minori di 18 anni. Probabilità di vincita su www.adm.gov.it.</p>`;
+  }catch(_){eb.innerHTML='<p>Non riesco a caricare le estrazioni in questo momento. Chiedi al banco!</p>';}
+}
+document.getElementById('apri-lotto').addEventListener('click',apriEstrazioni);
+document.getElementById('estr-x').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close();});
+if(location.hash==='#estrazioni')apriEstrazioni();
+const pv=document.getElementById('privacy');
+document.getElementById('apri-privacy').addEventListener('click',()=>pv.showModal?pv.showModal():pv.setAttribute('open',''));
+document.getElementById('priv-x').addEventListener('click',()=>pv.close());
+pv.addEventListener('click',ev=>{if(ev.target===pv)pv.close();});
+}
+</script>
+
+</body>
+</html>
