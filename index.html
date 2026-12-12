@@ -374,7 +374,7 @@ const F=[
 /* Giorni con orario diverso dal solito: [] = chiuso */
 const E={'2026-12-25':[],'2026-12-26':[],'2026-12-27':[[540,750],[960,1170]]};
 /* Recensioni Google: [testo, nome come appare su Google, stelle] */
-const R=[];
+const R=[["Vado qui da anni e ormai è diventato più un salotto che un negozio. Oltre ad avere di tutto trovi anche due persone sempre sorridenti e simpatiche che si ricordano anche cosa prendi di solito. Consigliatissima!", "Letizia R.", 5],  ["Ero già cliente della vecchia gestione ma con la nuova c'è stata un'ondata di freschezza e simpatia. Chiara è la tabaccaia più nerd del Valdarno e Mino un validissimo collaboratore!", "Stefania S.", 5], ["Chiara e Mino, persone professionali, solari e divertenti! Ogni mattina con la loro simpatia rallegrano le giornate dei clienti!", "Martina A.", 5], ["Servizio impeccabile, sempre ben fornito… titolari meravigliosi sempre a disposizione del cliente, è sempre un piacere entrare in questa tabaccheria.", "Stella M.", 5]];
 const d0=new Date(),k=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0')+'-'+String(d0.getDate()).padStart(2,'0');
 const av=F.find(([a,b])=>k>=a&&k<=b);
 if(av){const e=document.getElementById('avviso');e.innerHTML=av[2];e.hidden=false;}
