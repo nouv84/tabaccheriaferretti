@@ -321,6 +321,7 @@ details p a{color:var(--ok);font-weight:700;white-space:nowrap}
     <details><summary>Fate le ricariche per il mio operatore?</summary><p>Sì: TIM, Vodafone, WindTre, Iliad, Kena, Very Mobile, PosteMobile, CoopVoce, Fastweb, ho., Lycamobile e Digi Mobil. Abbiamo anche le carte regalo Amazon.</p></details>
     <details><summary>Come funziona il ritiro con Amazon Counter?</summary><p>Quando ordini su Amazon scegli come punto di ritiro Amazon Counter della nostra tabaccheria in Corso Italia 102. Quando il pacco è arrivato Amazon ti manda un codice: vieni al banco negli orari di apertura, mostra il codice e ti consegniamo il pacco. <a href="https://www.amazon.it/ulp/view" target="_blank" rel="noopener">Scopri di più su Amazon Counter →</a></p></details>
     <details><summary>Vendete i biglietti dell'autobus?</summary><p>Sì, i biglietti urbani di Autolinee Toscane. <a href="https://www.at-bus.it/it" target="_blank" rel="noopener">Orari e linee su at-bus.it →</a></p></details>
+    <details><summary>C'è un distributore aperto di notte?</summary><p>Sì: fuori dal negozio, in Corso Italia 102, ci sono due distributori automatici attivi 24 ore su 24, anche la domenica e nei giorni di festa. Trovi sigarette, sigarette elettroniche, kit, accendini e filtri, e puoi pagare in contanti o con carta. Per i prodotti con nicotina il distributore chiede la tessera sanitaria, che serve a verificare la maggiore età.</p></details>
     <details><summary>Anche i minorenni possono comprare tabacchi o giocare?</summary><p>No. Per legge la vendita di sigarette, tabacchi, sigarette elettroniche e liquidi è vietata ai minori di 18 anni, e lo stesso vale per tutti i giochi: Lotto, 10eLotto, SuperEnalotto e Gratta e Vinci. Per questo al banco possiamo chiederti un documento d'identità: non prenderla male, è la legge! Il gioco può causare dipendenza patologica: gioca con moderazione.</p></details>
   </div>
 </section>
@@ -361,11 +362,13 @@ const I={
   tel:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
   bollo:'<path d="M5 3h14v18H5z"/><path d="M5 6h-1M5 10h-1M5 14h-1M5 18h-1M19 6h1M19 10h1M19 14h1M19 18h1"/><circle cx="12" cy="11" r="3"/>',
   pacco:'<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
-  dolci:'<circle cx="12" cy="12" r="5"/><path d="M7 12l-4-3v6zM17 12l4-3v6z"/>'
+  dolci:'<circle cx="12" cy="12" r="5"/><path d="M7 12l-4-3v6zM17 12l4-3v6z"/>',
+  distr:'<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h5M8 9.5h5M8 13h5M16 6v7M8 18h8"/>'
 };
 const S=[
   ['tab','Tabacchi','Sigarette, trinciati, sigari, cartine e filtri. Prodotti a tabacco riscaldato e ricariche.','#2f4b52'],
   ['dolci','Liquidi e sigarette elettroniche','Liquidi per sigaretta elettronica e accessori.','#7b4fd6'],
+  ['distr','Distributori 24 ore su 24','Due distributori qui fuori, sempre attivi anche di notte e nei festivi: sigarette, sigarette elettroniche, kit, accendini e filtri. Paghi in contanti o con carta.','#56656d'],
   ['lotto','Lotto e SuperEnalotto','Ricevitoria Lotto 809: Lotto, 10eLotto e i giochi Sisal.','#2f8a5f'],
   ['gratta','Gratta e Vinci','Da noi trovi i biglietti delle Lotterie istantanee.','#d23a3a'],
   ['paga','Pagamenti','Bollettini, pagoPA, bollette e tasse senza andare in posta.','#2a6fd1'],
@@ -386,13 +389,13 @@ const d0=new Date(),k=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0
 const av=F.find(([a,b])=>k>=a&&k<=b);
 if(av){const e=document.getElementById('avviso');e.innerHTML=av[2];e.hidden=false;}
 if(R.length){const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));document.getElementById('rev').innerHTML=R.map(([t,a,s])=>`<figure class="rv"><div class="st" aria-label="${s} stelle su 5">${'★'.repeat(s)}${'☆'.repeat(5-s)}</div><blockquote>“${esc(t)}”</blockquote><figcaption>${esc(a)} · Google</figcaption></figure>`).join('');document.getElementById('recensioni').hidden=false;}
-const T=['Tabacchi','Lotto','10eLotto','SuperEnalotto','Gratta e Vinci','Pagamenti pagoPA','Ricariche','Amazon Counter','Biglietti bus','Liquidi'];
+const T=['Tabacchi','Distributori 24h','Lotto','10eLotto','SuperEnalotto','Gratta e Vinci','Pagamenti pagoPA','Ricariche','Amazon Counter','Biglietti bus','Liquidi'];
 const r=T.map(t=>`<span>${t}</span>`).join('');
 document.getElementById('nastro').innerHTML=r+r;
 const O={0:[[540,750]],1:[[450,780],[930,1170]],2:[[450,780],[930,1170]],3:[[450,780],[930,1170]],4:[[450,780],[930,1170]],5:[[450,780],[930,1170]],6:[[480,780],[960,1170]]};
 const n=new Date(),m=n.getHours()*60+n.getMinutes(),kk=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0'),f=(kk in E)?E[kk]:(O[n.getDay()]||[]);
 const ap=f.some(([a,b])=>m>=a&&m<b);
-document.getElementById('oggi').textContent=ap?'Adesso siamo aperti':'Adesso siamo chiusi';
+document.getElementById('oggi').textContent=ap?'Adesso siamo aperti':'Adesso siamo chiusi · i distributori qui fuori sono sempre attivi';
 document.getElementById('mail').addEventListener('click',()=>{const u=['ferretti','tabaccheria'].join('.'),h=['gmail','com'].join('.');location.href='mai'+'lto:'+u+'@'+h+'?subject='+encodeURIComponent('Richiesta dal sito');});
 const st=document.getElementById('stato');st.classList.toggle('no',!ap);st.querySelector('span').textContent=ap?'Aperto adesso':'Chiuso adesso';
 document.getElementById('srv').innerHTML=S.map(([i,t,d,c])=>i==='lotto'
